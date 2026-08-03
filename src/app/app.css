@@ -1,0 +1,10 @@
+/* Garante que o scroll pare perfeitamente abaixo da barra fixa */
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+/* Espaçamento interno para afastar o primeiro item da topbar flutuante */
+.main-content {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}

@@ -1,0 +1,37 @@
+<section class="services-section">
+  <div class="services-container">
+    
+    <div class="main-preview">
+      <div class="main-image-wrapper">
+        <img 
+          [src]="activeService().image" 
+          [alt]="activeService().title"
+          class="main-image">
+        
+        <div class="main-info-overlay">
+          <h2>{{ activeService().title }}</h2>
+          <p>{{ activeService().description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="services-sidebar">
+      @for (service of services; track service.id) {
+        <div 
+          class="sidebar-card" 
+          [class.active]="service.id === activeService().id"
+          (click)="selectService(service)">
+          
+          <div class="thumbnail-wrapper">
+            <img [src]="service.image" [alt]="service.title">
+            <div class="thumbnail-tag">
+              {{ service.title }}
+            </div>
+          </div>
+
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

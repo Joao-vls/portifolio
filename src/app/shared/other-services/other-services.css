@@ -1,0 +1,136 @@
+.services-section {
+  padding: 50px 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.services-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .services-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 🖼️ Área de Pré-visualização Principal (Estilo HQ) */
+.main-preview {
+  background: var(--card-background);
+  border: 4px solid var(--card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 8px 8px 0px var(--card-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.main-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-bottom: 4px solid var(--card-border);
+}
+
+.main-info-overlay {
+  padding: 24px;
+  background: var(--card-background);
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.main-info-overlay h2 {
+  font-family: var(--title-big-font);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--secondary-color-text);
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.main-info-overlay p {
+  font-family: var(--primary-font);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--secondary-color-text);
+  margin: 0;
+}
+
+/* 🧭 Sidebar com os Cards de Seleção */
+.services-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-card {
+  background: var(--card-background);
+  border: 4px solid var(--card-border);
+  border-radius: 14px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 6px 6px 0px var(--card-border);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  position: relative;
+}
+
+.sidebar-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px var(--card-border);
+}
+
+.sidebar-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--card-border);
+}
+
+/* Estado Ativo Neobrutalism */
+.sidebar-card.active {
+  background: var(--accent-color);
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px var(--card-border);
+}
+
+.thumbnail-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+}
+
+.thumbnail-wrapper img {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border: 3px solid var(--card-border);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.thumbnail-tag {
+  font-family: var(--title-mini-font, var(--primary-font));
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--secondary-color-text);
+  text-transform: uppercase;
+}
+
+.sidebar-card.active .thumbnail-tag {
+  color: var(--main-color-text);
+}

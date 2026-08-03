@@ -1,0 +1,26 @@
+<app-top-bar 
+  [navItems]="navItems" 
+  [activeItem]="activeNavItem" 
+  (itemSelected)="onItemSelected($event)">
+</app-top-bar>
+
+<main class="main-content">
+  <section id="section-sites">
+    <app-portfolio-sites></app-portfolio-sites>
+  </section>
+
+  <section id="section-video">
+    <app-photo-editing></app-photo-editing>
+  </section>
+
+  <section id="section-servicos">
+    <app-other-services></app-other-services>
+  </section>
+
+  <section id="section-modelagem">
+    <app-modelagem-3d></app-modelagem-3d>
+  </section>
+ 
+</main>
+
+<app-contact-bar></app-contact-bar>

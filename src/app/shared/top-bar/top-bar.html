@@ -1,0 +1,20 @@
+<header class="topbar-container">
+  <div class="brand-badge">
+    <span>{{ brandName }}</span>
+  </div>
+
+  <nav class="nav-pills">
+    @for (item of navItems; track item) {
+      <button 
+        type="button" 
+        class="nav-btn" 
+        [class.active]="activeItem === item"
+        (click)="onSelectItem(item)">
+        {{ item }}
+        @if (activeItem === item) {
+          <span class="active-indicator"></span>
+        }
+      </button>
+    }
+  </nav>
+</header>

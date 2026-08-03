@@ -1,0 +1,181 @@
+:host {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding-top: 16px;
+  box-sizing: border-box;
+}
+
+.topbar-container {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1100px;
+  height: 44px;
+  background-color: transparent;
+  position: relative;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+}
+
+/* Tag do nome (azul/turquesa) */
+.brand-badge {
+  background-color: var(--accent-color);
+  color: var(--secondary-color-text);
+  font-family: var(--title-big-font);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.8px;
+  padding: 0 28px 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 22px;
+  z-index: 1;
+  user-select: none;
+  transition: filter 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.brand-badge:hover {
+  filter: brightness(1.08);
+}
+
+/* Container escuro do menu com Blur exclusivo */
+.nav-pills {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--secondary-color-background);
+  /* Aplica o blur e mantém a cor de fundo com leve transparência se quiser intensificar o efeito, ou use a cor padrão */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 22px;
+  padding: 0 32px;
+  margin-left: -14px;
+  flex-grow: 1;
+  height: 100%;
+  z-index: 2;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  border-bottom-right-radius: 10px;
+}
+
+/* Botões de navegação */
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--main-color-text);
+  font-family: var(--title-big-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  height: 100%;
+  padding: 0 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  opacity: 0.75;
+  outline: none;
+  transition: 
+    opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.25s ease;
+}
+
+.nav-btn:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.nav-btn.active {
+  opacity: 1;
+  color: #ffffff;
+}
+
+.nav-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Indicador sublinhado animado */
+.active-indicator {
+  position: absolute;
+  bottom: 5px;
+  width: 80%;
+  height: 3px;
+  background-color: var(--accent-color);
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(97, 170, 178, 0.6);
+  animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: scaleX(0.3) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1) translateY(0);
+  }
+}
+
+/* ===================================
+   RESPONSIVIDADE E CORREÇÃO MOBILE
+   =================================== */
+@media (max-width: 768px) {
+  :host {
+    padding: 10px 8px 0 8px;
+    box-sizing: border-box;
+  }
+
+  .topbar-container {
+    height: 40px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .brand-badge {
+    font-size: 0.72rem;
+    padding: 0 14px 0 10px;
+    letter-spacing: 0.2px;
+    flex-shrink: 0;
+  }
+
+  .nav-pills {
+    flex: 1;
+    min-width: 0;
+    padding: 0 8px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-pills {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .nav-btn {
+    font-size: 0.75rem;
+    padding: 0 8px;
+    flex-shrink: 0;
+  }
+
+  .active-indicator {
+    bottom: 3px;
+    height: 2px;
+  }
+}

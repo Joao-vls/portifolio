@@ -1,0 +1,65 @@
+<section class="sites-container">
+  <div class="projects-grid">
+    @for (project of projects; track project.title; let i = $index) {
+      <article 
+        class="project-card" 
+        [class.hide-overlay]="activeCardIndex === i"
+        (click)="activeCardIndex = null">
+        
+        <div class="corner-arrow"></div>
+
+        <!-- Mídia do Projeto -->
+        <div class="media-wrapper">
+          @if (isVideo(project.media)) {
+            <video
+              [src]="project.media"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata">
+            </video>
+          } @else {
+            <img [src]="project.media" [alt]="project.title" />
+          }
+        </div>
+
+        <!-- Overlay de Texto (Visível por padrão) -->
+        <div class="card-overlay">
+          <h3 class="card-title">{{ project.title }}</h3>
+          <p class="card-description">{{ project.description }}</p>
+
+          <!-- Botão "VER PRÉVIA" (Exibido no mobile) -->
+          <button 
+            type="button" 
+            class="preview-btn" 
+            (click)="togglePreview(i, $event)">
+            VER PRÉVIA
+          </button>
+        </div>
+
+        <!-- Ação Principal (Botão "VER PROJETO") -->
+        <div class="card-action">
+          <a
+            [href]="project.route"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="action-btn"
+            (click)="$event.stopPropagation()">
+            VER PROJETO
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="see-more-container">
+    <a
+      href="https://github.com/Joao-vls"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="see-more-btn">
+      VEJA MAIS NO GITHUB
+    </a>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<section class="photo-editing-section">
+  <h2 class="title">Edição de Fotos & Projetos</h2>
+
+  <div class="gallery-wrapper">
+    <!-- Botão Esquerdo -->
+    @if (showNavigation()) {
+      <button class="nav-btn left" (click)="scrollLeft()" aria-label="Rolar para esquerda">
+        &#10094;
+      </button>
+    }
+
+    <!-- Container Único de Rolagem -->
+    <div class="gallery-container" #galleryContainer>
+      @for (project of projects; track project.image) {
+        <div class="project-card" (click)="openImage(project.image)">
+          <div class="image-wrapper">
+            <img [src]="project.image" [alt]="project.title" loading="lazy">
+          </div>
+          <p class="project-title">{{ project.title }}</p>
+        </div>
+      }
+    </div>
+
+    <!-- Botão Direito -->
+    @if (showNavigation()) {
+      <button class="nav-btn right" (click)="scrollRight()" aria-label="Rolar para direita">
+        &#10095;
+      </button>
+    }
+  </div>
+
+  <!-- Modal de Visualização da Imagem Ampliada -->
+  @if (selectedImage()) {
+    <div class="image-modal" (click)="closeImage()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <button class="close-btn" (click)="closeImage()">&times;</button>
+        <img [src]="selectedImage()" alt="Imagem ampliada">
+      </div>
+    </div>
+  }
+</section>

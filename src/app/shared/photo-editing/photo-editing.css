@@ -1,0 +1,205 @@
+.photo-editing-section {
+  padding: 50px 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.title {
+  font-family: var(--title-big-font);
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--secondary-color-text);
+  text-shadow: 3px 3px 0px var(--accent-color);
+  border-bottom: 4px solid var(--secondary-color-text);
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+.gallery-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.gallery-container {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 16px 8px;
+  width: 100%;
+}
+
+.gallery-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* 🎨 Card com propriedades do Root */
+.project-card {
+  flex: 0 0 300px;
+  background: var(--card-background);
+  border: 4px solid var(--card-border);
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 6px 6px 0px var(--card-border);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px var(--card-border);
+}
+
+.project-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0px var(--card-border);
+}
+
+.image-wrapper {
+  width: 100%;
+  height: 220px;
+  background: var(--main-color-background);
+  overflow: hidden;
+  border-bottom: 4px solid var(--card-border);
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover .image-wrapper img {
+  transform: scale(1.08);
+}
+
+.project-title {
+  padding: 14px 12px;
+  font-family: var(--primary-font);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--secondary-color-text);
+  margin: 0;
+  text-align: center;
+  background: var(--card-background);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 🧭 Botões de Navegação utilizando variáveis do Root */
+.nav-btn {
+  position: absolute;
+  z-index: 10;
+  background: var(--card-background);
+  border: 4px solid var(--card-border);
+  color: var(--secondary-color-text);
+  font-size: 1.4rem;
+  font-weight: 900;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s, transform 0.1s, box-shadow 0.1s;
+}
+
+.nav-btn:hover {
+  background: var(--accent-color);
+  color: var(--main-color-text);
+}
+
+.nav-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px var(--card-border);
+}
+
+.nav-btn.left {
+  left: -25px;
+}
+
+.nav-btn.right {
+  right: -25px;
+}
+
+/* 🖼️ Modal de Zoom */
+.image-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+  background: var(--card-background);
+  border: 5px solid var(--card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 10px 10px 0px var(--card-border);
+  padding: 10px;
+}
+
+.modal-content img {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  margin: 0 auto;
+  border: 3px solid var(--card-border);
+  border-radius: 8px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: var(--secondary-color-background);
+  color: var(--main-color-text);
+  border: 3px solid var(--card-border);
+  font-size: 1.6rem;
+  font-weight: 900;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: 3px 3px 0px var(--card-border);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.close-btn:hover {
+  background: var(--accent-color);
+}
+
+.close-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--card-border);
+}
